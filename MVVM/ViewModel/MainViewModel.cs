@@ -16,6 +16,8 @@ namespace RoverControlApp.MVVM.ViewModel
 {
 	public partial class MainViewModel : Control
 	{
+
+		private Node? _panelObrotu;
 		private enum InputHelpHintMode
 		{
 			Hidden = 0,
@@ -99,6 +101,23 @@ namespace RoverControlApp.MVVM.ViewModel
 			InputHelp_HandleControlModeChanged(PressedKeys.Singleton.MasterControlMode);
 			OnPadConnectionChanged(false);
 		}
+		private void OnTestObrotPressed()
+		{
+			if (_panelObrotu != null && GodotObject.IsInstanceValid(_panelObrotu))
+			{
+				_panelObrotu.QueueFree();
+				_panelObrotu = null;
+				return;
+			}
+			var scena = GD.Load<PackedScene>("res://testgodot.tscn");
+			if (scena == null)
+			{
+				GD.PrintErr("Nie znaleziono testgodot.tscn");
+				return;
+			}
+			_panelObrotu = scena.Instantiate();
+			AddChild(_panelObrotu);
+		}
 
 		// Called when the node enters the scene tree for the first time.
 		public override void _Ready()
@@ -117,6 +136,12 @@ namespace RoverControlApp.MVVM.ViewModel
 
 			LocalSettings.Singleton.Connect(LocalSettings.SignalName.CategoryChanged, Callable.From<StringName>(OnSettingsCategoryChanged));
 			LocalSettings.Singleton.Connect(LocalSettings.SignalName.PropagatedPropertyChanged, Callable.From<StringName, StringName, Variant, Variant>(OnSettingsPropertyChanged));
+
+			var button = GetNodeOrNull<Button>("HBoxContainer/Testobrotbutton");
+			if (button != null)
+			{
+				button.Pressed += OnTestObrotPressed;
+			}
 		}
 
 		public override void _ExitTree()
