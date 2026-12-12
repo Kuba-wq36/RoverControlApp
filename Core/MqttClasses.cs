@@ -381,5 +381,10 @@ namespace RoverControlApp.Core
 			public long Timestamp { get; set; }
 		}
 
+		public class ZedImuDataRotation
+		{
+			public float RotSpeed { get; set; }
+			public string? Text { get; set; }
+		}
 	}
 }

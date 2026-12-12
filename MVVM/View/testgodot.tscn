@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dqq5l23pihgdy"]
+
+[ext_resource type="Script" uid="uid://dpfitsfsaqpay" path="res://Obrot.cs" id="1_34i1p"]
+
+[node name="Control" type="Control" unique_id=1934485723]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="." unique_id=136715616]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 300.0
+offset_right = 700.0
+offset_bottom = 380.0
+pivot_offset = Vector2(100, 80)
+script = ExtResource("1_34i1p")
+
+[node name="Label" type="Label" parent="Panel" unique_id=469490365]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 80.0
+text = "Raptors"
+horizontal_alignment = 1
+vertical_alignment = 1
